@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background tile matching --terminal/background -->
+  <rect width="64" height="64" rx="12" fill="#0b1220"/>
+  <!-- Main 4-point star (matches intro sparkle), neon-green primary -->
+  <g fill="oklch(0.82 0.18 165)">
+    <path d="M32 6 L37.6 26.4 L58 32 L37.6 37.6 L32 58 L26.4 37.6 L6 32 L26.4 26.4 Z"/>
+  </g>
+  <!-- Small accent sparkle -->
+  <g fill="oklch(0.82 0.18 165)" opacity="0.85">
+    <path d="M50 12 L52 17 L57 19 L52 21 L50 26 L48 21 L43 19 L48 17 Z"/>
+  </g>
+</svg>

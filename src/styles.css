@@ -1,0 +1,189 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-terminal: var(--terminal);
+  --color-terminal-line: var(--terminal-line);
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-fn: var(--syntax-fn);
+  --color-syntax-comment: var(--syntax-comment);
+  --color-syntax-var: var(--syntax-var);
+  --color-syntax-tag: var(--syntax-tag);
+  --color-neon: var(--neon);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Terminal / SOC dark theme — default */
+:root {
+  --radius: 0.375rem;
+
+  --background: oklch(0.18 0.02 260);
+  --foreground: oklch(0.92 0.02 180);
+
+  --card: oklch(0.22 0.025 260);
+  --card-foreground: oklch(0.92 0.02 180);
+
+  --popover: oklch(0.2 0.025 260);
+  --popover-foreground: oklch(0.92 0.02 180);
+
+  --primary: oklch(0.82 0.18 165);          /* neon green */
+  --primary-foreground: oklch(0.18 0.02 260);
+
+  --secondary: oklch(0.28 0.04 260);
+  --secondary-foreground: oklch(0.92 0.02 180);
+
+  --muted: oklch(0.25 0.03 260);
+  --muted-foreground: oklch(0.65 0.03 220);
+
+  --accent: oklch(0.78 0.16 200);           /* cyan */
+  --accent-foreground: oklch(0.15 0.02 260);
+
+  --destructive: oklch(0.7 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.32 0.03 260);
+  --input: oklch(0.28 0.03 260);
+  --ring: oklch(0.82 0.18 165);
+
+  --terminal: oklch(0.14 0.02 260);
+  --terminal-line: oklch(0.55 0.04 220);
+
+  /* Syntax */
+  --syntax-keyword: oklch(0.78 0.18 320);   /* magenta/pink */
+  --syntax-string: oklch(0.85 0.16 95);     /* yellow */
+  --syntax-fn: oklch(0.78 0.16 200);        /* cyan */
+  --syntax-comment: oklch(0.55 0.03 220);
+  --syntax-var: oklch(0.82 0.13 50);        /* orange */
+  --syntax-tag: oklch(0.82 0.18 165);       /* green */
+  --neon: oklch(0.82 0.18 165);
+
+  --sidebar: oklch(0.16 0.02 260);
+  --sidebar-foreground: oklch(0.78 0.03 220);
+  --sidebar-primary: oklch(0.82 0.18 165);
+  --sidebar-primary-foreground: oklch(0.18 0.02 260);
+  --sidebar-accent: oklch(0.24 0.03 260);
+  --sidebar-accent-foreground: oklch(0.92 0.02 180);
+  --sidebar-border: oklch(0.28 0.03 260);
+  --sidebar-ring: oklch(0.82 0.18 165);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    font-feature-settings: "calt" 1, "ss01" 1;
+  }
+
+  ::selection {
+    background-color: oklch(0.82 0.18 165 / 0.3);
+    color: var(--color-foreground);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-terminal); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-muted-foreground); }
+}
+
+@layer utilities {
+  .text-syntax-keyword { color: var(--color-syntax-keyword); }
+  .text-syntax-string { color: var(--color-syntax-string); }
+  .text-syntax-fn { color: var(--color-syntax-fn); }
+  .text-syntax-comment { color: var(--color-syntax-comment); }
+  .text-syntax-var { color: var(--color-syntax-var); }
+  .text-syntax-tag { color: var(--color-syntax-tag); }
+  .text-neon { color: var(--color-neon); }
+
+  .bg-terminal { background-color: var(--color-terminal); }
+
+  .glow-neon {
+    text-shadow: 0 0 8px oklch(0.82 0.18 165 / 0.6), 0 0 20px oklch(0.82 0.18 165 / 0.3);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.32 0.03 260 / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.32 0.03 260 / 0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .scanline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 2px,
+      oklch(1 0 0 / 0.015) 2px,
+      oklch(1 0 0 / 0.015) 3px
+    );
+    pointer-events: none;
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .cursor-blink::after {
+    content: "▊";
+    margin-left: 2px;
+    color: var(--color-neon);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 oklch(0.82 0.18 165 / 0.7); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 6px oklch(0.82 0.18 165 / 0); }
+  }
+  .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+  @keyframes ticker {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+  .ticker-stream { animation: ticker 18s linear infinite; }
+}
